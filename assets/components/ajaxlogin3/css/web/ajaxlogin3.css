@@ -1,0 +1,177 @@
+/* Цвета и скругления меняются через переменные, например:
+   :root { --al3-accent: #0a7d4f; --al3-radius: 4px; } */
+.al3-modal,
+.al3-user,
+.al3-open {
+    --al3-accent-color: var(--al3-accent, #1f5fd1);
+    --al3-accent-text-color: var(--al3-accent-text, #fff);
+    --al3-surface-color: var(--al3-surface, #fff);
+    --al3-text-color: var(--al3-text, #1d232b);
+    --al3-muted-color: var(--al3-muted, #5b6573);
+    --al3-border-color: var(--al3-border, #7f8a99);
+    --al3-line-color: var(--al3-line, #dfe3e8);
+    --al3-error-color: var(--al3-error, #b3261e);
+    --al3-corner: var(--al3-radius, 8px);
+    box-sizing: border-box;
+}
+.al3-modal *,
+.al3-user * { box-sizing: border-box; }
+
+.al3-open,
+.al3-button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: var(--al3-corner);
+    background: var(--al3-accent-color);
+    color: var(--al3-accent-text-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.al3-open:hover,
+.al3-button:hover { filter: brightness(.92); }
+.al3-button { width: 100%; min-height: 44px; }
+.al3-button:disabled { opacity: .6; cursor: progress; }
+
+.al3-modal :focus-visible,
+.al3-user :focus-visible,
+.al3-open:focus-visible {
+    outline: 2px solid var(--al3-accent-color);
+    outline-offset: 2px;
+}
+
+/* Окно */
+html:has(.al3-modal[open]) { overflow: hidden; }
+.al3-modal {
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: calc(var(--al3-corner) * 1.5);
+    background: var(--al3-surface-color);
+    color: var(--al3-text-color);
+    font-size: 16px;
+    line-height: 1.45;
+    box-shadow: 0 16px 48px rgb(15 23 34 / .3);
+}
+.al3-modal::backdrop { background: rgb(15 23 34 / .55); }
+.al3-modal [hidden] { display: none; }
+
+.al3-head {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--al3-line-color);
+}
+.al3-tabs { display: flex; flex: 1; flex-wrap: wrap; padding-left: 12px; }
+.al3-tab {
+    margin-bottom: -1px;
+    padding: 14px 10px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--al3-muted-color);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+.al3-tab:hover { color: var(--al3-text-color); }
+.al3-tab[aria-current] {
+    border-bottom-color: var(--al3-accent-color);
+    color: var(--al3-text-color);
+    font-weight: 600;
+}
+.al3-close {
+    flex: none;
+    width: 48px;
+    border: 0;
+    background: none;
+    color: var(--al3-muted-color);
+    font: 26px/1 sans-serif;
+    cursor: pointer;
+}
+.al3-close:hover { color: var(--al3-text-color); }
+.al3-modal .al3-tab:focus-visible,
+.al3-modal .al3-close:focus-visible { outline-offset: -4px; }
+
+.al3-body { position: relative; min-height: 160px; padding: 20px 22px 24px; }
+.al3-body [data-ajaxlogin-content]:focus { outline: none; }
+.is-loading [data-ajaxlogin-content] { opacity: .5; }
+.is-loading .al3-body::after {
+    position: absolute;
+    top: 64px;
+    left: calc(50% - 16px);
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--al3-line-color);
+    border-top-color: var(--al3-accent-color);
+    border-radius: 50%;
+    content: "";
+    animation: al3-spin .8s linear infinite;
+}
+@keyframes al3-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+    .is-loading .al3-body::after { animation-duration: 3s; }
+}
+
+/* Формы */
+.al3-form { display: grid; gap: 16px; margin: 0; }
+.al3-field { display: grid; gap: 6px; margin: 0; }
+.al3-label { font-size: 15px; font-weight: 600; }
+.al3-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--al3-border-color);
+    border-radius: var(--al3-corner);
+    background: var(--al3-surface-color);
+    color: inherit;
+    font: inherit;
+}
+.al3-input[aria-invalid="true"] { border-color: var(--al3-error-color); }
+.al3-check { display: flex; align-items: center; gap: 8px; }
+.al3-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--al3-accent-color); }
+.al3-error { color: var(--al3-error-color); font-size: 14px; }
+.al3-error p { margin: 0; }
+.al3-text { margin: 0; }
+.al3-title { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+.al3-message {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--al3-error-color);
+    border-radius: var(--al3-corner);
+    color: var(--al3-error-color);
+}
+/* Ловушка для ботов: людям и скринридерам не видна */
+.al3-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Меню вошедшего пользователя */
+.al3-user { position: relative; display: inline-block; }
+.al3-user summary { padding: 10px 0; cursor: pointer; }
+.al3-menu {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    min-width: 160px;
+    padding: 6px;
+    border: 1px solid var(--al3-line-color);
+    border-radius: var(--al3-corner);
+    background: var(--al3-surface-color);
+    box-shadow: 0 8px 24px rgb(15 23 34 / .16);
+}
+.al3-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: calc(var(--al3-corner) - 2px);
+    color: var(--al3-text-color);
+    text-decoration: none;
+}
+.al3-menu a:hover { background: var(--al3-line-color); }
+
+@media (max-width: 480px) {
+    .al3-tabs { padding-left: 14px; }
+    .al3-tab { padding-inline: 8px; font-size: 14px; }
+    .al3-close { width: 44px; }
+}
