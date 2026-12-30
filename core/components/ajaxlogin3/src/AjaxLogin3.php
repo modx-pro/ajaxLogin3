@@ -2,6 +2,7 @@
 
 namespace AjaxLogin3;
 
+use MODX\Revolution\Error\modError;
 use MODX\Revolution\modChunk;
 use MODX\Revolution\modResource;
 use MODX\Revolution\modSnippet;
