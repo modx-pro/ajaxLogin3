@@ -291,6 +291,7 @@ class AjaxLogin3
             'properties' => $properties,
             'context' => $context,
             'resource' => $resourceId,
+            'uri' => (string)($_SERVER['REQUEST_URI'] ?? ''),
             'culture' => (string)$this->modx->getOption('cultureKey', null, 'en'),
         ];
         $key = substr(hash('sha256', serialize($config)), 0, 16);
@@ -318,6 +319,18 @@ class AjaxLogin3
      */
     private function restorePage(array $stored): void
     {
+        if ($stored['uri'] !== '') {
+            $_SERVER['REQUEST_URI'] = $stored['uri'];
+        }
+        // В режиме API MODX не создаёт эти сервисы, а сниппеты на них рассчитывают
+        $this->modx->getRequest();
+        if (!$this->modx->services->has('error')) {
+            $this->modx->services->add('error', new modError($this->modx));
+        }
+        if (!$this->modx->error) {
+            $this->modx->error = $this->modx->services->get('error');
+        }
+
         if ($this->modx->context->get('key') !== $stored['context']) {
             $this->modx->switchContext($stored['context']);
         }
